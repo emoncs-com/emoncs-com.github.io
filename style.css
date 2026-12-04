@@ -513,6 +513,8 @@ main, .top, .foot { position: relative; z-index: 1; }
 .sys h3 { font-family: var(--display); font-weight: 600; font-size: 1.35rem; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 .9rem; }
 .sys p { color: var(--muted); margin: 0 0 1.4rem; }
 .sys-link { position: relative; z-index: 1; font-weight: 700; color: var(--volt); text-underline-offset: .25em; }
+.sys-wide { grid-column: 1 / -1; }
+.sys-sep { color: var(--muted); margin: 0 .6rem; }
 
 /* ---------- Now ---------- */
 .now { max-width: var(--max); margin: 0 auto; padding: clamp(4rem, 8vw, 7rem) var(--gutter); }
