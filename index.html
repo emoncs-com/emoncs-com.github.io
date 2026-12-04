@@ -3,161 +3,263 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Emon Mahmud — Full Stack Web Developer</title>
-  <meta name="description" content="Emon Mahmud is a Computer Science student in Dhaka building role-based web systems with ASP.NET MVC, C#, PHP and MySQL. Open to internships.">
-  <meta property="og:title" content="Emon Mahmud — Full Stack Web Developer">
-  <meta property="og:description" content="Role-based web systems with ASP.NET MVC, C#, PHP and MySQL. Open to internships.">
+  <title>Emon Mahmud — AI Application Developer</title>
+  <meta name="description" content="Emon Mahmud builds AI-powered applications: multi-model LLM routing with automatic fallback, deep learning for medical imaging, and full-stack web systems. Open to internships.">
+  <meta property="og:title" content="Emon Mahmud — AI Application Developer">
+  <meta property="og:description" content="LLM apps that keep working when a model hits its limit. Rewrova, knee MRI deep learning, full-stack systems.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://emoncs-com.github.io/">
+  <meta name="theme-color" content="#0E1226">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip" href="#work">Skip to projects</a>
+  <a class="skip" href="#rewrova">Skip to projects</a>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="cursor" aria-hidden="true"><span></span></div>
 
   <header class="top">
-    <a class="mark" href="#top" aria-label="Emon Mahmud, back to top">EM</a>
+    <a class="mark" href="#top" aria-label="Emon Mahmud, back to top">EM<span class="mark-dot"></span></a>
     <nav aria-label="Main">
-      <a href="#work">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#about">About</a>
-      <a class="nav-cta" href="#contact">Contact</a>
+      <a href="#rewrova">Rewrova</a>
+      <a href="#research">Research</a>
+      <a href="#systems">Web systems</a>
+      <a href="#now">Now</a>
+      <a class="nav-cta magnetic" href="#contact">Hire me</a>
     </nav>
   </header>
 
   <main id="top">
+    <!-- ================= HERO ================= -->
     <section class="hero">
-      <div class="hero-text">
-        <p class="status"><span class="dot" aria-hidden="true"></span>Open to internships and junior developer roles</p>
-        <h1 class="name" aria-label="Emon Mahmud">
-          <span class="line"><span class="word">Emon</span></span>
-          <span class="line"><span class="word">Mahmud</span></span>
+      <div class="hero-copy">
+        <p class="status"><span class="pulse" aria-hidden="true"></span>Open to internships · Dhaka, Bangladesh</p>
+        <h1 class="hero-name" aria-label="Emon Mahmud">
+          <span class="row" data-scramble>EMON</span>
+          <span class="row row-2" data-scramble>MAHMUD</span>
         </h1>
-        <p class="lead">I build web systems where every person sees exactly what their role needs — admins manage, teachers grade, customers track their orders.</p>
-        <div class="actions">
-          <a class="btn btn-solid" href="#work">See my projects</a>
-          <a class="btn btn-line" href="mailto:emonmahmudiubat@gmail.com">Email me</a>
+        <p class="hero-role">AI application developer</p>
+        <p class="hero-lead">I build LLM apps that keep working when a model hits its limit — routing every request across several AI providers, checking that the answer kept its meaning, and failing gracefully when nothing is left.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary magnetic" href="#rewrova">See how Rewrova works</a>
+          <a class="btn btn-ghost magnetic" href="mailto:emonmahmudiubat@gmail.com">emonmahmudiubat@gmail.com</a>
         </div>
       </div>
 
-      <figure class="system" aria-labelledby="system-caption">
-        <svg id="map" viewBox="0 0 520 460" role="img" aria-label="Diagram of how data moves between roles in a student management system">
-          <g class="links"></g>
-          <g class="packets"></g>
-          <g class="nodes"></g>
-        </svg>
-        <figcaption id="system-caption">
-          <span id="caption-text">How my Student Performance Management System moves data. Tap a node to follow it.</span>
-        </figcaption>
-      </figure>
+      <!-- Router console: interactive simulation of Rewrova's fallback chain -->
+      <div class="console" id="console">
+        <div class="console-bar">
+          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="console-title">rewrova · fallback router</span>
+          <span class="console-tag">simulation</span>
+        </div>
+
+        <div class="console-body">
+          <div class="console-label">Input</div>
+          <p class="console-input" id="input-text">Students may not always notice when a rewrite changes the meaning of their work.</p>
+
+          <ol class="chain" aria-label="AI_CHAIN, tried in order">
+            <li class="hop" data-hop="0"><span class="hop-name">Groq</span><span class="hop-model">gpt-oss-120b</span><span class="hop-state">idle</span></li>
+            <li class="hop" data-hop="1"><span class="hop-name">Cloudflare</span><span class="hop-model">gpt-oss-120b</span><span class="hop-state">idle</span></li>
+            <li class="hop" data-hop="2"><span class="hop-name">Groq</span><span class="hop-model">gpt-oss-20b</span><span class="hop-state">idle</span></li>
+            <li class="hop" data-hop="3"><span class="hop-name">Gemini</span><span class="hop-model">flash-lite</span><span class="hop-state">idle</span></li>
+          </ol>
+
+          <div class="console-label">Output</div>
+          <p class="console-output" id="output-text" aria-live="polite"><span class="caret"></span></p>
+
+          <div class="checks" id="checks" aria-live="polite"></div>
+        </div>
+
+        <div class="console-controls">
+          <button class="run magnetic" id="run" type="button">Run request</button>
+          <label class="toggle">
+            <input type="checkbox" id="limit" checked>
+            <span class="toggle-ui" aria-hidden="true"></span>
+            Groq 120b has hit its limit (429)
+          </label>
+        </div>
+        <p class="console-note">A browser simulation of the routing logic in Rewrova's backend. No API is called.</p>
+      </div>
     </section>
 
-    <section id="work" class="work">
-      <h2 class="section-title">Projects</h2>
+    <!-- ================= NUMBERS ================= -->
+    <section class="numbers" aria-label="Rewrova in numbers">
+      <div class="num"><span class="num-value" data-count="4">4</span><span class="num-label">AI models in the fallback chain</span></div>
+      <div class="num"><span class="num-value" data-count="253">253</span><span class="num-label">automated backend tests</span></div>
+      <div class="num"><span class="num-value" data-count="97" data-prefix="~">~97</span><span class="num-label">500-word texts a day on free tiers</span></div>
+      <div class="num"><span class="num-value" data-count="0">0</span><span class="num-label">tests that call a real AI provider</span></div>
+    </section>
 
-      <article class="project" id="spms">
-        <div class="project-head">
+    <!-- ================= REWROVA ================= -->
+    <section class="rewrova" id="rewrova">
+      <div class="case-intro">
+        <p class="case-kicker">Featured project · in development</p>
+        <h2 class="case-title" data-split>Rewrova</h2>
+        <p class="case-lead">A free English writing assistant for students. The Paraphraser already works in the browser on free AI plans — the hard part was making free plans reliable.</p>
+        <ul class="stack" aria-label="Tech stack">
+          <li>Python</li><li>FastAPI</li><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Groq</li><li>Cloudflare Workers AI</li><li>Gemini</li><li>llama.cpp</li><li>pytest</li>
+        </ul>
+      </div>
+
+      <div class="pipeline">
+        <div class="pipeline-visual" aria-hidden="true">
+          <div class="pv-frame">
+            <div class="pv-stage" data-stage="0">
+              <div class="pv-doc">
+                <span class="pv-chunk">Part 1 · ~200 words</span>
+                <span class="pv-chunk">Part 2 · ~200 words</span>
+                <span class="pv-chunk">Part 3 · ~100 words</span>
+              </div>
+            </div>
+            <div class="pv-stage" data-stage="1">
+              <div class="pv-route">
+                <span class="pv-node pv-fail">Groq 120b<em>429 · skip until reset</em></span>
+                <span class="pv-node pv-ok">Cloudflare 120b<em>answered</em></span>
+                <span class="pv-node">Groq 20b<em>standby</em></span>
+                <span class="pv-node">Gemini<em>standby</em></span>
+              </div>
+            </div>
+            <div class="pv-stage" data-stage="2">
+              <div class="pv-md">
+                <span class="pv-lock"># Heading</span>
+                <span class="pv-rw">Rewritten paragraph text…</span>
+                <span class="pv-lock">`inline code` · [1]</span>
+                <span class="pv-rw">- list item, reworded</span>
+                <span class="pv-lock">| table | stays |</span>
+              </div>
+            </div>
+            <div class="pv-stage" data-stage="3">
+              <div class="pv-meaning">
+                <span class="pv-word ok">may <em>kept</em></span>
+                <span class="pv-word ok">not <em>kept</em></span>
+                <span class="pv-word ok">always <em>kept</em></span>
+                <span class="pv-word warn">because <em>added cause?</em></span>
+              </div>
+            </div>
+            <div class="pv-stage" data-stage="4">
+              <div class="pv-join">
+                <span>Part 1 <em>Cloudflare</em></span>
+                <span>Part 2 <em>Groq 20b</em></span>
+                <span>Part 3 <em>Cloudflare</em></span>
+                <strong>Joined in order · is_complete: true</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ol class="pipeline-steps">
+          <li class="step" data-step="0">
+            <h3>Split long text into parts</h3>
+            <p>Texts up to 500 words are sent in order, in parts of about 200 words, so one slow model never holds the whole request.</p>
+          </li>
+          <li class="step" data-step="1">
+            <h3>Route through the fallback chain</h3>
+            <p>If a model returns 429, it is skipped until its limit resets. Network or 5xx errors skip it for 60 seconds; a wrong key skips it for 10 minutes. A prompt is never sent to the same model twice.</p>
+          </li>
+          <li class="step" data-step="2">
+            <h3>Protect the formatting</h3>
+            <p>Headings, code, tables, links and citation numbers stay exactly the same. If a model breaks the Markdown of a passage, the original passage is kept.</p>
+          </li>
+          <li class="step" data-step="3">
+            <h3>Check the meaning</h3>
+            <p>A rule-based checker flags rewrites that drop words like “some”, “may” or “often”, change the number of “not”s, or add a cause the original never had.</p>
+          </li>
+          <li class="step" data-step="4">
+            <h3>Join and report honestly</h3>
+            <p>Parts can come from different models and are joined in the right order. If the chain runs dry midway, the user gets the finished parts and the exact text that is left.</p>
+          </li>
+        </ol>
+      </div>
+      <p class="case-foot">Source code is private while the app is in development. I'm happy to walk through it in an interview.</p>
+    </section>
+
+    <!-- ================= RESEARCH ================= -->
+    <section class="research" id="research">
+      <div class="mri" aria-hidden="true">
+        <div class="mri-stack">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="mri-scan"></div>
+      </div>
+      <div class="research-copy">
+        <p class="case-kicker">Undergraduate thesis · implementation in progress</p>
+        <h2 class="section-title" data-split>Deep learning for knee MRI</h2>
+        <p class="research-lead">A deep learning model that reads knee MRI scans to help detect injuries, built on Stanford's MRNet dataset.</p>
+        <dl class="facts">
+          <div><dt>Data</dt><dd>MRNet — stacks of knee MRI slices from three viewing planes per exam.</dd></div>
+          <div><dt>Training</dt><dd>Experiments run on Kaggle GPUs, with results tracked per run.</dd></div>
+          <div><dt>Status</dt><dd>Thesis proposal accepted; now building and improving the model.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================= WEB SYSTEMS ================= -->
+    <section class="systems" id="systems">
+      <div class="systems-head">
+        <h2 class="section-title" data-split>Web systems</h2>
+        <p>Where I started: full-stack apps with real users, roles and data.</p>
+      </div>
+      <div class="systems-track">
+        <article class="sys">
+          <p class="sys-meta">ASP.NET MVC · C# · Razor</p>
           <h3>Student Performance Management System</h3>
-          <p class="project-meta">Solo project · ASP.NET MVC, C#, Razor, Bootstrap</p>
-        </div>
-        <div class="project-body">
-          <p class="project-summary">A web platform where admins set up the academic structure, teachers are assigned to course sections, and students follow their own results.</p>
-          <dl class="facts">
-            <div>
-              <dt>What it does</dt>
-              <dd>Separate dashboards for admins, teachers and students. Admins manage subjects, sections and teachers, and one subject can run many sections with different teachers.</dd>
-            </div>
-            <div>
-              <dt>How it is built</dt>
-              <dd>ASP.NET MVC controllers per role, session-based login with role checks, and JSON files as the data store so it runs without a database server.</dd>
-            </div>
-            <div>
-              <dt>Security</dt>
-              <dd>Passwords are stored as salted PBKDF2-SHA256 hashes. Old plain-text passwords upgrade to a hash on the next login.</dd>
-            </div>
-            <div>
-              <dt>Next</dt>
-              <dd>Marks entry, weighted grade calculation and a student progress dashboard.</dd>
-            </div>
-          </dl>
-          <a class="text-link" href="https://github.com/emoncs-com/Student-Performance-Management-System">View code on GitHub</a>
-        </div>
-      </article>
-
-      <article class="project" id="anifco">
-        <div class="project-head">
-          <h3>ANIFCO Inventory Management System</h3>
-          <p class="project-meta">Team project · PHP, MySQL, JavaScript</p>
-        </div>
-        <div class="project-body">
-          <p class="project-summary">Inventory, invoicing and delivery tracking for a healthcare equipment company, with a customer side and an employee side.</p>
-          <dl class="facts">
-            <div>
-              <dt>What it does</dt>
-              <dd>Employees add equipment, update stock with low-stock alerts, create invoices and move orders through delivery steps. Customers place orders, track delivery, request warranty service and message support.</dd>
-            </div>
-            <div>
-              <dt>My contribution</dt>
-              <dd>Rewrote database queries as mysqli prepared statements to block SQL injection, made uploads use safe file names, and wrote the setup guide.</dd>
-            </div>
-          </dl>
-          <a class="text-link" href="https://github.com/Pranto23303406/Anifco-Inventory-management-System">View code on GitHub</a>
-        </div>
-      </article>
-    </section>
-
-    <section id="skills" class="skills">
-      <h2 class="section-title">Skills</h2>
-      <div class="skill-groups">
-        <div class="skill-group">
-          <h3>I build with</h3>
-          <ul class="chips">
-            <li>C#</li><li>ASP.NET MVC</li><li>Razor</li><li>PHP</li><li>MySQL</li>
-            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Tools</h3>
-          <ul class="chips">
-            <li>Git &amp; GitHub</li><li>Visual Studio</li><li>VS Code</li><li>XAMPP</li><li>phpMyAdmin</li>
-          </ul>
-        </div>
-        <div class="skill-group learning">
-          <h3>Learning now</h3>
-          <ul class="chips">
-            <li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li>
-          </ul>
-        </div>
+          <p>Separate dashboards for admins, teachers and students. Admins manage subjects and sections; one subject can run many sections with different teachers. Passwords are stored as salted PBKDF2-SHA256 hashes.</p>
+          <a class="sys-link" href="https://github.com/emoncs-com/Student-Performance-Management-System">Code on GitHub</a>
+        </article>
+        <article class="sys">
+          <p class="sys-meta">PHP · MySQL · team project</p>
+          <h3>ANIFCO Inventory Management</h3>
+          <p>Stock, invoices and delivery tracking for a healthcare equipment company, with a customer side and an employee side. I moved its database queries to prepared statements to block SQL injection.</p>
+          <a class="sys-link" href="https://github.com/Pranto23303406/Anifco-Inventory-management-System">Code on GitHub</a>
+        </article>
       </div>
     </section>
 
-    <section id="about" class="about">
-      <img class="avatar" src="https://avatars.githubusercontent.com/emoncs-com?s=320" alt="Portrait of Emon Mahmud" width="160" height="160" loading="lazy">
-      <div class="about-text">
-        <h2 class="section-title">About</h2>
-        <p>I'm a Computer Science student at IUBAT in Dhaka, Bangladesh. I like the part of web development where rules meet people: who is allowed to see what, how data moves from one role to the next, and how to keep it safe on the way.</p>
-        <p>I care about writing code a team can trust — hashed passwords, prepared SQL statements, clear README files — and I'm now learning the MERN stack to build more interactive front ends.</p>
+    <!-- ================= NOW ================= -->
+    <section class="now" id="now">
+      <h2 class="section-title" data-split>What I'm working on now</h2>
+      <div class="now-grid">
+        <div class="now-item">
+          <h3>AI agents</h3>
+          <p>Learning how to build agents that plan multi-step work and call tools — and how to test them so they fail safely, the same way Rewrova's router does.</p>
+        </div>
+        <div class="now-item">
+          <h3>Shipping Rewrova</h3>
+          <p>Next up: grammar checker, summarizer, user accounts with Supabase, and a public launch once the AI providers confirm the free plans allow it.</p>
+        </div>
+        <div class="now-item">
+          <h3>Building with AI tools</h3>
+          <p>I build with Claude Code as a pair programmer, and I review every change it makes — tests first, then the code.</p>
+        </div>
+      </div>
+
+      <div class="skills" aria-label="Skills">
+        <div><h3>AI &amp; data</h3><p>LLM APIs (Groq, Cloudflare Workers AI, Gemini), prompt design, local models with llama.cpp, deep learning on Kaggle</p></div>
+        <div><h3>Backend</h3><p>Python, FastAPI, pytest, C#, ASP.NET MVC, PHP, MySQL</p></div>
+        <div><h3>Frontend</h3><p>Next.js, TypeScript, Tailwind CSS, JavaScript, HTML, CSS</p></div>
       </div>
     </section>
 
-    <section id="contact" class="contact">
-      <h2 class="section-title">Let's work together</h2>
-      <p class="contact-lead">Hiring an intern or junior developer? Send me an email and tell me about the role.</p>
-      <a class="email" href="mailto:emonmahmudiubat@gmail.com">emonmahmudiubat@gmail.com</a>
-      <ul class="contact-links">
-        <li><a href="https://github.com/emoncs-com">GitHub</a></li>
-        <li><a href="mailto:emonmahmudiubat@gmail.com">Email</a></li>
-      </ul>
+    <!-- ================= CONTACT ================= -->
+    <section class="contact" id="contact">
+      <p class="contact-kicker">Hiring an AI or full-stack intern?</p>
+      <a class="contact-big magnetic" href="mailto:emonmahmudiubat@gmail.com">Let's talk</a>
+      <div class="contact-links">
+        <a href="mailto:emonmahmudiubat@gmail.com">emonmahmudiubat@gmail.com</a>
+        <a href="https://github.com/emoncs-com">GitHub</a>
+      </div>
     </section>
   </main>
 
   <footer class="foot">
-    <p>© <span id="year">2026</span> Emon Mahmud · Dhaka, Bangladesh</p>
+    <p>© <span id="year">2026</span> Emon Mahmud. Hand-built with HTML, CSS, GSAP and canvas.</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/lenis.min.js" defer></script>
+  <script src="main.js" defer></script>
 </body>
 </html>

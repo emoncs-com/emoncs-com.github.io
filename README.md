@@ -1,15 +1,14 @@
 # Emon Mahmud — Portfolio
 
-Personal portfolio site, live at **https://emoncs-com.github.io/**
+Live at **https://emoncs-com.github.io/**
 
-- Plain HTML, CSS and JavaScript — no build step
-- Animated, interactive SVG map of how data moves through my Student Performance Management System
+- Interactive simulation of Rewrova's multi-model LLM fallback router
+- Scroll-driven case study, 3D MRI slice stack, animated token field, custom cursor
+- Plain HTML, CSS and JavaScript with GSAP, ScrollTrigger and Lenis (bundled in `vendor/`)
+- Self-hosted variable fonts (Unbounded, Instrument Sans, JetBrains Mono — SIL Open Font License)
 - Responsive, keyboard accessible, respects `prefers-reduced-motion`
-- Hosted on GitHub Pages
 
 ## Run locally
-
-Open `index.html` in a browser, or serve the folder:
 
 ```
 python -m http.server 8000
