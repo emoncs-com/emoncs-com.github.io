@@ -30,6 +30,7 @@
     document.querySelectorAll('a[href^="#"]').forEach(a => {
       a.addEventListener("click", e => {
         const id = a.getAttribute("href");
+        if (id === "#top") return; // handled by the logo below
         const el = id.length > 1 && document.querySelector(id);
         if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: -70 }); history.replaceState(null, "", id); }
       });
@@ -134,7 +135,8 @@
   /* ---------------- Name decode ---------------- */
   const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*";
   function scramble(el, delay) {
-    const text = el.textContent;
+    const text = el.dataset.text || el.textContent;
+    el.dataset.text = text;
     el.textContent = "";
     const spans = [...text].map(ch => {
       const s = document.createElement("span");
@@ -156,6 +158,22 @@
     });
   }
   document.querySelectorAll("[data-scramble]").forEach((el, i) => scramble(el, i * 280));
+
+  /* ---------------- Logo: back to top ---------------- */
+  document.querySelector(".mark").addEventListener("click", e => {
+    e.preventDefault();
+    history.replaceState(null, "", location.pathname + location.search);
+    if (window.scrollY > 40) {
+      if (lenis) lenis.scrollTo(0, { duration: 1.4 });
+      else window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    } else {
+      // Already at the top: replay the name animation so the click visibly does something
+      document.querySelectorAll("[data-scramble]").forEach((el, i) => {
+        el.textContent = el.dataset.text;
+        scramble(el, i * 200);
+      });
+    }
+  });
 
   /* ---------------- Router console simulation ---------------- */
   const hops = [...document.querySelectorAll(".hop")];
