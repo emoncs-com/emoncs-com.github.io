@@ -3,293 +3,227 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Emon Mahmud — AI Application Developer</title>
-  <meta name="description" content="Emon Mahmud builds AI-powered applications: multi-model LLM routing with automatic fallback, deep learning for medical imaging, and full-stack web systems. Open to internships.">
-  <meta property="og:title" content="Emon Mahmud — AI Application Developer">
-  <meta property="og:description" content="LLM apps that keep working when a model hits its limit. Rewrova, knee MRI deep learning, full-stack systems.">
+  <title>Emon Mahmud, AI and full-stack developer in Dhaka</title>
+  <meta name="description" content="Emon Mahmud is a computer science student in Dhaka who builds AI tools and real-time web apps: a 3D multiplayer village, an LLM writing assistant, a telemedicine marketplace and knee MRI research. Open to internships.">
+  <link rel="canonical" href="https://emoncs-com.github.io/">
+  <meta property="og:title" content="Emon Mahmud, AI and full-stack developer">
+  <meta property="og:description" content="AI tools and real-time web apps you can open and use. Open to internships.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://emoncs-com.github.io/">
-  <meta name="theme-color" content="#0E1226">
+  <meta property="og:image" content="https://emoncs-com.github.io/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A tea stall and a rickshaw in Ajobpur, a 3D village built by Emon Mahmud">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="preload" href="fonts/anek-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Emon Mahmud","url":"https://emoncs-com.github.io/","image":"https://emoncs-com.github.io/img/emon.jpg","jobTitle":"AI and full-stack developer","address":{"@type":"PostalAddress","addressLocality":"Dhaka","addressCountry":"BD"},"affiliation":{"@type":"CollegeOrUniversity","name":"IUBAT"},"sameAs":["https://github.com/emoncs-com"]}
+  </script>
 </head>
 <body>
-  <a class="skip" href="#rewrova">Skip to projects</a>
-  <canvas id="field" aria-hidden="true"></canvas>
-  <div class="cursor" aria-hidden="true"><span></span></div>
+  <a class="skip" href="#work">Skip to projects</a>
 
   <header class="top">
-    <a class="mark" href="#top" aria-label="Emon Mahmud, back to top">EM<span class="mark-dot"></span></a>
+    <a class="who" href="#main"><img src="img/emon.jpg" alt="" width="40" height="40">Emon Mahmud</a>
     <nav aria-label="Main">
-      <a href="#rewrova">Rewrova</a>
-      <a href="#research">Research</a>
-      <a href="#systems">Web systems</a>
-      <a href="#now">Now</a>
+      <a href="#work">Work</a>
+      <a href="#thesis">Thesis</a>
       <a href="#about">About</a>
-      <a class="nav-cta magnetic" href="#contact">Hire me</a>
+      <a href="#contact">Contact</a>
     </nav>
   </header>
 
-  <main id="top">
-    <!-- ================= HERO ================= -->
+  <main id="main">
     <section class="hero">
-      <div class="hero-copy">
-        <div class="hero-id">
-          <span class="portrait-sm"><img src="https://avatars.githubusercontent.com/emoncs-com?s=200" alt="Emon Mahmud" width="64" height="64"></span>
-          <p class="status"><span class="pulse" aria-hidden="true"></span>Open to internships · Dhaka, Bangladesh</p>
+      <h1>I build AI tools and real-time web apps, and put them online.</h1>
+      <div class="hero-side">
+        <p>I'm Emon Mahmud, a computer science student at IUBAT in Dhaka, looking for an AI or full-stack internship.</p>
+        <div class="actions">
+          <a class="btn" href="mailto:emonmahmudiubat@gmail.com">Email me</a>
+          <a class="link" href="https://github.com/emoncs-com">See my GitHub</a>
         </div>
-        <h1 class="hero-name" aria-label="Emon Mahmud">
-          <span class="row" data-scramble>EMON</span>
-          <span class="row row-2" data-scramble>MAHMUD</span>
-        </h1>
-        <p class="hero-role">AI application developer</p>
-        <p class="hero-lead">I build LLM apps that keep working when a model hits its limit — routing every request across several AI providers, checking that the answer kept its meaning, and failing gracefully when nothing is left.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary magnetic" href="#rewrova">See how Rewrova works</a>
-          <a class="btn btn-ghost magnetic" href="mailto:emonmahmudiubat@gmail.com">emonmahmudiubat@gmail.com</a>
-        </div>
-      </div>
-
-      <!-- Router console: interactive simulation of Rewrova's fallback chain -->
-      <div class="console" id="console">
-        <div class="console-bar">
-          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="console-title">rewrova · fallback router</span>
-          <span class="console-tag">simulation</span>
-        </div>
-
-        <div class="console-body">
-          <div class="console-label">Input</div>
-          <p class="console-input" id="input-text">Students may not always notice when a rewrite changes the meaning of their work.</p>
-
-          <ol class="chain" aria-label="AI_CHAIN, tried in order">
-            <li class="hop" data-hop="0"><span class="hop-name">Groq</span><span class="hop-model">gpt-oss-120b</span><span class="hop-state">idle</span></li>
-            <li class="hop" data-hop="1"><span class="hop-name">Cloudflare</span><span class="hop-model">gpt-oss-120b</span><span class="hop-state">idle</span></li>
-            <li class="hop" data-hop="2"><span class="hop-name">Groq</span><span class="hop-model">gpt-oss-20b</span><span class="hop-state">idle</span></li>
-            <li class="hop" data-hop="3"><span class="hop-name">Gemini</span><span class="hop-model">flash-lite</span><span class="hop-state">idle</span></li>
-          </ol>
-
-          <div class="console-label">Output</div>
-          <p class="console-output" id="output-text" aria-live="polite"><span class="caret"></span></p>
-
-          <div class="checks" id="checks" aria-live="polite"></div>
-        </div>
-
-        <div class="console-controls">
-          <button class="run magnetic" id="run" type="button">Run request</button>
-          <label class="toggle">
-            <input type="checkbox" id="limit" checked>
-            <span class="toggle-ui" aria-hidden="true"></span>
-            Groq 120b has hit its limit (429)
-          </label>
-        </div>
-        <p class="console-note">A browser simulation of the routing logic in Rewrova's backend. No API is called.</p>
       </div>
     </section>
 
-    <!-- ================= NUMBERS ================= -->
-    <section class="numbers" aria-label="Rewrova in numbers">
-      <div class="num"><span class="num-value" data-count="4">4</span><span class="num-label">AI models in the fallback chain</span></div>
-      <div class="num"><span class="num-value" data-count="549">549</span><span class="num-label">automated backend tests</span></div>
-      <div class="num"><span class="num-value" data-count="97" data-prefix="~">~97</span><span class="num-label">500-word texts a day on free tiers</span></div>
-      <div class="num"><span class="num-value" data-count="0">0</span><span class="num-label">tests that call a real AI provider</span></div>
-    </section>
-
-    <!-- ================= REWROVA ================= -->
-    <section class="rewrova" id="rewrova">
-      <div class="case-intro">
-        <p class="case-kicker">Featured project · in development</p>
-        <h2 class="case-title" data-split>Rewrova</h2>
-        <p class="case-lead">A free English writing assistant for students. The Paraphraser already works in the browser on free AI plans — the hard part was making free plans reliable.</p>
-        <ul class="stack" aria-label="Tech stack">
-          <li>Python</li><li>FastAPI</li><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Groq</li><li>Cloudflare Workers AI</li><li>Gemini</li><li>llama.cpp</li><li>pytest</li>
-        </ul>
-      </div>
-
-      <div class="pipeline">
-        <div class="pipeline-visual" aria-hidden="true">
-          <div class="pv-frame">
-            <div class="pv-stage" data-stage="0">
-              <div class="pv-doc">
-                <span class="pv-chunk">Part 1 · ~200 words</span>
-                <span class="pv-chunk">Part 2 · ~200 words</span>
-                <span class="pv-chunk">Part 3 · ~100 words</span>
-              </div>
-            </div>
-            <div class="pv-stage" data-stage="1">
-              <div class="pv-route">
-                <span class="pv-node pv-fail">Groq 120b<em>429 · skip until reset</em></span>
-                <span class="pv-node pv-ok">Cloudflare 120b<em>answered</em></span>
-                <span class="pv-node">Groq 20b<em>standby</em></span>
-                <span class="pv-node">Gemini<em>standby</em></span>
-              </div>
-            </div>
-            <div class="pv-stage" data-stage="2">
-              <div class="pv-md">
-                <span class="pv-lock"># Heading</span>
-                <span class="pv-rw">Rewritten paragraph text…</span>
-                <span class="pv-lock">`inline code` · [1]</span>
-                <span class="pv-rw">- list item, reworded</span>
-                <span class="pv-lock">| table | stays |</span>
-              </div>
-            </div>
-            <div class="pv-stage" data-stage="3">
-              <div class="pv-meaning">
-                <span class="pv-word ok">may <em>kept</em></span>
-                <span class="pv-word ok">not <em>kept</em></span>
-                <span class="pv-word ok">always <em>kept</em></span>
-                <span class="pv-word warn">because <em>added cause?</em></span>
-              </div>
-            </div>
-            <div class="pv-stage" data-stage="4">
-              <div class="pv-join">
-                <span>Part 1 <em>Cloudflare</em></span>
-                <span>Part 2 <em>Groq 20b</em></span>
-                <span>Part 3 <em>Cloudflare</em></span>
-                <strong>Joined in order · is_complete: true</strong>
-              </div>
-            </div>
+    <div id="work">
+      <!-- ============ AJOBPUR ============ -->
+      <article class="project ajobpur" id="ajobpur">
+        <div class="village">
+          <img src="img/ajobpur.webp" srcset="img/ajobpur-800.webp 800w, img/ajobpur.webp 1600w" sizes="100vw" width="1600" height="800" fetchpriority="high" alt="Evening in Ajobpur: villagers stand around a tea stall with a teal awning, between a thatched house and a painted rickshaw.">
+        </div>
+        <div class="wrap split">
+          <div class="lead">
+            <h2>Ajobpur <span lang="bn">আজবপুর</span></h2>
+            <p class="what">A 3D Bangladeshi village that runs in the browser. Everyone who joins walks around the same village and sees each other live.</p>
+            <p class="go"><a class="btn" href="https://ajobpur.jobpur.workers.dev">Enter the village</a> <span>In Bangla. Google sign-in, 18+.</span></p>
+          </div>
+          <div class="detail">
+            <p>You can drive a rickshaw, row a boat, catch fish, take the train to the city, decorate a house, or message and call the people you meet.</p>
+            <dl>
+              <div><dt>One shared world</dt><dd>A Cloudflare Durable Object holds the village and passes movement between players over WebSockets, with room for 150 at once.</dd></div>
+              <div><dt>The server decides</dt><dd>Money and saves are checked on the server. A script that tries to cheat and break in is part of the release steps.</dd></div>
+              <div><dt>Light enough for phones</dt><dd>Models and textures are compressed into a separate low set for phones, and the game picks a quality level to suit the device.</dd></div>
+            </dl>
+            <p class="built">Built with JavaScript, Three.js, Cloudflare Workers, Durable Objects and D1</p>
           </div>
         </div>
+      </article>
 
-        <ol class="pipeline-steps">
-          <li class="step" data-step="0">
-            <h3>Split long text into parts</h3>
-            <p>Texts up to 500 words are sent in order, in parts of about 200 words, so one slow model never holds the whole request.</p>
-          </li>
-          <li class="step" data-step="1">
-            <h3>Route through the fallback chain</h3>
-            <p>If a model returns 429, it is skipped until its limit resets. Network or 5xx errors skip it for 60 seconds; a wrong key skips it for 10 minutes. A prompt is never sent to the same model twice.</p>
-          </li>
-          <li class="step" data-step="2">
-            <h3>Protect the formatting</h3>
-            <p>Headings, code, tables, links and citation numbers stay exactly the same. If a model breaks the Markdown of a passage, the original passage is kept.</p>
-          </li>
-          <li class="step" data-step="3">
-            <h3>Check the meaning</h3>
-            <p>A rule-based checker flags rewrites that drop words like “some”, “may” or “often”, change the number of “not”s, or add a cause the original never had.</p>
-          </li>
-          <li class="step" data-step="4">
-            <h3>Join and report honestly</h3>
-            <p>Parts can come from different models and are joined in the right order. If the chain runs dry midway, the user gets the finished parts and the exact text that is left.</p>
-          </li>
-        </ol>
+      <!-- ============ REWROVA ============ -->
+      <article class="project rewrova" id="rewrova">
+        <div class="wrap">
+          <div class="split">
+            <div class="lead">
+              <h2>Rewrova</h2>
+              <p class="what">An English writing assistant for students that runs on free AI models, and keeps working when one of them runs out.</p>
+            </div>
+            <div class="detail">
+              <p>Free AI plans hit their limits all the time. Rewrova sends each request down a list of models, remembers which ones are resting, and checks that the rewrite still means what the student wrote. Switch some models off below and send a request to see how it copes.</p>
+            </div>
+          </div>
+
+          <div class="router" id="router">
+            <div class="router-in">
+              <h3>Student's sentence</h3>
+              <p>Students may not always notice when a rewrite changes the meaning of their work.</p>
+              <button class="btn" id="run" type="button">Send request</button>
+            </div>
+            <ol class="chain" aria-label="Models, tried in order">
+              <li class="hop"><span class="hop-name">Groq <small>gpt-oss-120b</small></span><span class="hop-state">Ready</span><label><input type="checkbox" checked> Limit reached</label></li>
+              <li class="hop"><span class="hop-name">Cloudflare <small>gpt-oss-120b</small></span><span class="hop-state">Ready</span><label><input type="checkbox"> Limit reached</label></li>
+              <li class="hop"><span class="hop-name">Groq <small>gpt-oss-20b</small></span><span class="hop-state">Ready</span><label><input type="checkbox"> Limit reached</label></li>
+              <li class="hop"><span class="hop-name">Gemini <small>flash-lite</small></span><span class="hop-state">Ready</span><label><input type="checkbox"> Limit reached</label></li>
+            </ol>
+            <div class="router-out" aria-live="polite">
+              <h3>What the student gets</h3>
+              <p id="answer" class="waiting">Nothing sent yet.</p>
+              <p id="checks"></p>
+            </div>
+          </div>
+          <p class="note">This is a simulation of the backend's routing rules with a prepared answer. No AI is called from this page.</p>
+
+          <dl class="row3">
+            <div><dt>Meaning is checked</dt><dd>A rule-based checker flags a rewrite that drops words like “may” or “some”, loses a “not”, or adds a cause that wasn't there.</dd></div>
+            <div><dt>Formatting survives</dt><dd>Headings, code, tables, links and citation numbers come back unchanged. If a model breaks a passage, the original is kept.</dd></div>
+            <div><dt>549 backend tests</dt><dd>They cover the routing, limits and text handling, and none of them needs a real AI provider to run.</dd></div>
+          </dl>
+          <p class="built">Built with Python, FastAPI, Next.js, TypeScript and Tailwind CSS. The paraphraser works and the rest is in development, so the code is private. I'm happy to walk through it in an interview.</p>
+        </div>
+      </article>
+
+      <!-- ============ BHF ============ -->
+      <article class="project bhf" id="bhf">
+        <div class="wrap">
+          <div class="split">
+            <div class="lead">
+              <h2>BHF Telemedicine</h2>
+              <p class="what">A marketplace where patients in Bangladesh book a verified doctor, pay safely and consult by video.</p>
+              <p class="go"><a class="btn" href="https://emoncs-com.github.io/bhf-telemedicine/">Try the demo</a> <a class="link" href="https://github.com/emoncs-com/bhf-telemedicine">Read the code</a></p>
+            </div>
+            <div class="detail">
+              <p>The demo runs in your browser with made-up doctors and has sign-ins for a patient, a doctor, a hospital and an admin. The full API is in the repository.</p>
+              <dl>
+                <div><dt>Payments held in escrow</dt><dd>The fee goes to the doctor only after the consultation. Payment notices need a valid signature and the exact amount, and a repeated notice can't confirm twice.</dd></div>
+                <div><dt>Private medical files</dt><dd>Reports are encrypted, open only to the patient and the doctor of that appointment, and every download is logged.</dd></div>
+                <div><dt>39 API tests on every push</dt><dd>GitHub Actions runs them against MongoDB, covering sign-in, access control and payments.</dd></div>
+              </dl>
+              <p class="built">Built with React, Node.js, Express, MongoDB, Tailwind CSS, Jitsi and SSLCommerz sandbox</p>
+            </div>
+          </div>
+          <div class="shots">
+            <img src="img/bhf-dashboard.webp" width="1280" height="640" loading="lazy" alt="BHF patient dashboard with two upcoming appointments, one marked live now with a Join call button.">
+            <img src="img/bhf-prescription.webp" width="810" height="744" loading="lazy" alt="A BHF digital prescription with two medicines, tests, advice and a code for pharmacies to verify it.">
+          </div>
+        </div>
+      </article>
+
+      <!-- ============ OCHIN ============ -->
+      <article class="project ochin" id="ochin">
+        <div class="wrap split">
+          <img src="img/ochin-chat.webp" width="1230" height="1098" loading="lazy" alt="An Ochin chat between two strangers named Teal Sparrow and Green Tailorbird.">
+          <div class="lead">
+            <h2>Ochin <span lang="bn">অচিন</span></h2>
+            <p class="what">Talk to a stranger, one to one, without an account. Everyone gets a bird's name for the length of the chat.</p>
+            <p>People are matched by mood and interests, in Bangla or English. An abuse filter warns first and then bans, reports go to an admin page, and messages stay in memory unless a chat is reported or someone is banned for abuse.</p>
+            <p class="go"><a class="btn" href="https://ochin-production.up.railway.app">Open Ochin</a></p>
+            <p class="built">Built with Node.js, WebSockets and SQLite, on Railway</p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- ============ THESIS ============ -->
+    <section class="thesis" id="thesis">
+      <div class="wrap split">
+        <div class="lead">
+          <h2>Teaching a model where to look in a knee MRI</h2>
+          <p class="what">My undergraduate thesis detects ACL and meniscal tears, and tests whether the model is looking at the slice that shows the injury.</p>
+          <p>A model can give the right answer while looking at the wrong image. When I gave it the correct slice for just a quarter of the exams, its attention landed on the injury far more often.</p>
+          <p class="go"><a class="btn" href="https://github.com/emoncs-com/knee-mri-attention-mil">See the notebooks</a></p>
+        </div>
+        <figure class="chart">
+          <figcaption>How often the model's top slice contains the injury</figcaption>
+          <div class="legend" aria-hidden="true"><span class="k plain">No guidance</span><span class="k guided">Guided on 25% of exams</span></div>
+          <table>
+            <thead class="sr"><tr><th>Injury</th><th>No guidance</th><th>Guided on 25% of exams</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Meniscal tear</th><td class="plain" style="--v:24%"><span>24%</span></td><td class="guided" style="--v:75%"><span>75%</span></td></tr>
+              <tr><th scope="row">ACL tear</th><td class="plain" style="--v:64%"><span>64%</span></td><td class="guided" style="--v:93%"><span>93%</span></td></tr>
+            </tbody>
+          </table>
+          <p class="note">Measured on fastMRI+ against boxes drawn by radiologists. On the MRNet test set of 120 exams, the final model scores an AUC of 0.97 for ACL tears and 0.83 for meniscal tears. Those scores are not significantly different from simpler baselines. The gain is in where the model looks.</p>
+        </figure>
       </div>
-      <p class="case-foot">Source code is private while the app is in development. I'm happy to walk through it in an interview.</p>
     </section>
 
-    <!-- ================= RESEARCH ================= -->
-    <section class="research" id="research">
-      <div class="mri" aria-hidden="true">
-        <div class="mri-stack">
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-        </div>
-        <div class="mri-scan"></div>
-      </div>
-      <div class="research-copy">
-        <p class="case-kicker">Undergraduate thesis · implementation in progress</p>
-        <h2 class="section-title" data-split>Deep learning for knee MRI</h2>
-        <p class="research-lead">A deep learning model that reads knee MRI scans to help detect injuries, built on Stanford's MRNet dataset.</p>
-        <dl class="facts">
-          <div><dt>Data</dt><dd>MRNet — stacks of knee MRI slices from three viewing planes per exam.</dd></div>
-          <div><dt>Training</dt><dd>Experiments run on Kaggle GPUs, with results tracked per run.</dd></div>
-          <div><dt>Status</dt><dd>Thesis proposal accepted; now building and improving the model.</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- ================= WEB SYSTEMS ================= -->
-    <section class="systems" id="systems">
-      <div class="systems-head">
-        <h2 class="section-title" data-split>Web systems</h2>
-        <p>Where I started: full-stack apps with real users, roles and data.</p>
-      </div>
-      <div class="systems-track">
-        <article class="sys sys-wide">
-          <p class="sys-meta">React · Node.js · Express · MongoDB · live demo</p>
-          <h3>BHF — Telemedicine Marketplace</h3>
-          <p>Patients book BMDC-verified doctors and partner hospitals across Bangladesh, pay into escrow and consult by video, in Bangla or English. Four roles, family profiles, encrypted report uploads, reviews, notifications and an SSLCommerz checkout confirmed through the gateway's validation API — with 39 API security tests running in CI.</p>
-          <a class="sys-link" href="https://emoncs-com.github.io/bhf-telemedicine/">Live demo</a>
-          <span class="sys-sep" aria-hidden="true">·</span>
-          <a class="sys-link" href="https://github.com/emoncs-com/bhf-telemedicine">Code on GitHub</a>
-        </article>
-        <article class="sys">
-          <p class="sys-meta">ASP.NET MVC · C# · Razor</p>
-          <h3>Student Performance Management System</h3>
-          <p>Separate dashboards for admins, teachers and students. Admins manage subjects and sections; one subject can run many sections with different teachers. Passwords are stored as salted PBKDF2-SHA256 hashes.</p>
-          <a class="sys-link" href="https://github.com/emoncs-com/Student-Performance-Management-System">Code on GitHub</a>
-        </article>
-        <article class="sys">
-          <p class="sys-meta">PHP · MySQL · team project</p>
-          <h3>ANIFCO Inventory Management</h3>
-          <p>Stock, invoices and delivery tracking for a healthcare equipment company, with a customer side and an employee side. I moved its database queries to prepared statements to block SQL injection.</p>
-          <a class="sys-link" href="https://github.com/Pranto23303406/Anifco-Inventory-management-System">Code on GitHub</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- ================= NOW ================= -->
-    <section class="now" id="now">
-      <h2 class="section-title" data-split>What I'm working on now</h2>
-      <div class="now-grid">
-        <div class="now-item">
-          <h3>AI agents</h3>
-          <p>Learning how to build agents that plan multi-step work and call tools — and how to test them so they fail safely, the same way Rewrova's router does.</p>
-        </div>
-        <div class="now-item">
-          <h3>Shipping Rewrova</h3>
-          <p>Next up: grammar checker, summarizer, user accounts with Supabase, and a public launch once the AI providers confirm the free plans allow it.</p>
-        </div>
-        <div class="now-item">
-          <h3>Building with AI tools</h3>
-          <p>I build with Claude Code as a pair programmer, and I review every change it makes — tests first, then the code.</p>
-        </div>
-      </div>
-
-      <div class="skills" aria-label="Skills">
-        <div><h3>AI &amp; data</h3><p>LLM APIs (Groq, Cloudflare Workers AI, Gemini), prompt design, local models with llama.cpp, deep learning on Kaggle</p></div>
-        <div><h3>Backend</h3><p>Python, FastAPI, pytest, C#, ASP.NET MVC, PHP, MySQL</p></div>
-        <div><h3>Frontend</h3><p>Next.js, TypeScript, Tailwind CSS, JavaScript, HTML, CSS</p></div>
-      </div>
-    </section>
-
-    <!-- ================= ABOUT ================= -->
-    <section class="about" id="about">
-      <div class="portrait">
-        <div class="portrait-ring" aria-hidden="true"></div>
-        <img src="https://avatars.githubusercontent.com/emoncs-com?s=640" alt="Portrait of Emon Mahmud" width="320" height="320" loading="lazy">
-      </div>
-      <div class="about-copy">
-        <h2 class="section-title" data-split>Hi, I'm Emon</h2>
-        <p class="about-lead">I'm a Computer Science student at IUBAT in Dhaka. I started with full-stack web systems, and now I build AI applications — the part where a model's answer has to be fast, correct and still there when a free limit runs out.</p>
-        <p>I like problems where rules meet real users: who is allowed to see what, how a request moves from one service to the next, and how to tell the user honestly when something fails. I write tests before I trust code, including code an AI wrote for me.</p>
-        <ul class="about-facts">
-          <li><span>Based in</span>Dhaka, Bangladesh</li>
-          <li><span>Studying</span>Computer Science, IUBAT</li>
-          <li><span>Looking for</span>AI or full-stack internships</li>
+    <!-- ============ EARLIER ============ -->
+    <section class="earlier">
+      <div class="wrap">
+        <h2>Earlier projects</h2>
+        <ul>
+          <li>
+            <h3><a href="https://github.com/emoncs-com/Student-Performance-Management-System">Student Performance Management System</a></h3>
+            <p>Separate dashboards for admins, teachers and students, with salted password hashes. ASP.NET MVC and C#.</p>
+          </li>
+          <li>
+            <h3><a href="https://github.com/Pranto23303406/Anifco-Inventory-management-System">ANIFCO Inventory Management</a></h3>
+            <p>Team project for a healthcare equipment company. I moved its database queries to prepared statements to block SQL injection. PHP and MySQL.</p>
+          </li>
         </ul>
       </div>
     </section>
 
-    <!-- ================= CONTACT ================= -->
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="about">
+      <div class="wrap split">
+        <img src="img/emon.jpg" width="400" height="400" loading="lazy" alt="Portrait of Emon Mahmud">
+        <div>
+          <h2>About me</h2>
+          <p class="what">I like the part of software where rules meet real people: who may see what, what happens when a service goes down, and how to tell the user honestly when something fails.</p>
+          <p>I started with university web systems in C# and PHP, and now spend most of my time on AI applications and real-time apps. I build with Claude Code as a pair programmer and review every change it makes.</p>
+          <dl class="skills">
+            <div><dt>AI</dt><dd>LLM APIs (Groq, Cloudflare Workers AI, Gemini), PyTorch, Kaggle GPUs</dd></div>
+            <div><dt>Backend</dt><dd>Python, FastAPI, Node.js, Express, WebSockets, C#, ASP.NET MVC, PHP</dd></div>
+            <div><dt>Frontend</dt><dd>React, Next.js, TypeScript, Tailwind CSS, Three.js</dd></div>
+            <div><dt>Data</dt><dd>MongoDB, MySQL, SQLite, Cloudflare D1</dd></div>
+            <div><dt>Shipping</dt><dd>GitHub Actions, pytest, Docker, Cloudflare, Railway</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
     <section class="contact" id="contact">
-      <p class="contact-kicker">Hiring an AI or full-stack intern?</p>
-      <a class="contact-big magnetic" href="mailto:emonmahmudiubat@gmail.com">Let's talk</a>
-      <div class="contact-links">
-        <a href="mailto:emonmahmudiubat@gmail.com">emonmahmudiubat@gmail.com</a>
-        <a href="https://github.com/emoncs-com">GitHub</a>
+      <div class="wrap">
+        <h2>Hiring an AI or <span class="nb">full-stack</span> intern?</h2>
+        <a class="mail" href="mailto:emonmahmudiubat@gmail.com">emonmahmudiubat<wbr>@gmail.com</a>
+        <p>I'm in Dhaka, Bangladesh. My code is on <a href="https://github.com/emoncs-com">GitHub</a>.</p>
       </div>
     </section>
   </main>
 
-  <footer class="foot">
-    <p>© <span id="year">2026</span> Emon Mahmud. Hand-built with HTML, CSS, GSAP and canvas.</p>
-  </footer>
-
-  <script src="vendor/gsap.min.js" defer></script>
-  <script src="vendor/ScrollTrigger.min.js" defer></script>
-  <script src="vendor/lenis.min.js" defer></script>
-  <script src="main.js?v=3" defer></script>
+  <script src="main.js?v=4" defer></script>
 </body>
 </html>
